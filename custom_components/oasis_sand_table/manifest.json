@@ -1,0 +1,13 @@
+{
+  "domain": "oasis_sand_table",
+  "name": "Oasis Sand Table (community firmware)",
+  "codeowners": ["@jameskorzekwa"],
+  "config_flow": true,
+  "documentation": "https://github.com/jameskorzekwa/ha-oasis-sand-table",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jameskorzekwa/ha-oasis-sand-table/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": [{ "type": "_http._tcp.local.", "name": "oasis*" }]
+}
