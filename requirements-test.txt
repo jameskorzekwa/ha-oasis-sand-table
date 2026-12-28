@@ -1,0 +1,6 @@
+# The harness plugin pins a matching Home Assistant release.
+pytest
+pytest-asyncio
+ruff
+pytest-homeassistant-custom-component==0.13.375
+habluetooth==7.1.2  # the version this Home Assistant release expects

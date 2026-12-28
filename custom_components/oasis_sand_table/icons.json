@@ -1,0 +1,64 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "homed": {
+        "default": "mdi:home-map-marker"
+      }
+    },
+    "button": {
+      "draw": {
+        "default": "mdi:play"
+      },
+      "draw_random": {
+        "default": "mdi:shuffle-variant"
+      },
+      "smooth_sand": {
+        "default": "mdi:broom"
+      },
+      "pause": {
+        "default": "mdi:pause"
+      },
+      "resume": {
+        "default": "mdi:play-pause"
+      },
+      "stop": {
+        "default": "mdi:stop"
+      },
+      "find_home": {
+        "default": "mdi:crosshairs-gps"
+      }
+    },
+    "light": {
+      "light": {
+        "default": "mdi:led-strip-variant"
+      }
+    },
+    "select": {
+      "drawing": {
+        "default": "mdi:draw"
+      }
+    },
+    "sensor": {
+      "activity": {
+        "default": "mdi:state-machine"
+      },
+      "current_drawing": {
+        "default": "mdi:image"
+      },
+      "progress": {
+        "default": "mdi:progress-clock"
+      }
+    },
+    "switch": {
+      "continuous_drawing": {
+        "default": "mdi:repeat"
+      },
+      "draw_at_power_up": {
+        "default": "mdi:power-plug"
+      },
+      "erase_first": {
+        "default": "mdi:eraser"
+      }
+    }
+  }
+}

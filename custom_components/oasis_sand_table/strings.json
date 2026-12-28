@@ -1,0 +1,157 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connect to your sand table",
+        "description": "The table must run the WillyGarage community firmware, not Grounded's own software.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "The table's IP address or name, such as oasis.local."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the address",
+        "description": "Enter the table's new address.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "The table's IP address or name, such as oasis.local."
+        }
+      },
+      "confirm": {
+        "title": "Sand table found",
+        "description": "Add the sand table at {host}?"
+      }
+    },
+    "error": {
+      "cannot_connect": "The table did not answer.",
+      "invalid_device": "The device at this address is not a table with the community firmware."
+    },
+    "abort": {
+      "already_configured": "This table is already set up.",
+      "already_in_progress": "This table is already being set up.",
+      "cannot_connect": "The table did not answer.",
+      "invalid_device": "The device at this address is not a table with the community firmware.",
+      "different_device": "This is a different table.",
+      "reconfigure_successful": "The address was changed."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem",
+        "state_attributes": {
+          "reason": {
+            "name": "Reason"
+          }
+        }
+      },
+      "homed": {
+        "name": "Home position known"
+      }
+    },
+    "button": {
+      "draw": {
+        "name": "Draw selected"
+      },
+      "draw_random": {
+        "name": "Draw random design"
+      },
+      "smooth_sand": {
+        "name": "Smooth sand"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Resume"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "find_home": {
+        "name": "Find home position"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "automatic": "Automatic",
+              "show": "Show",
+              "follow_ball": "Follow the ball",
+              "progress": "Progress",
+              "comet": "Comet",
+              "arc": "Arc",
+              "aurora": "Aurora",
+              "fireflies": "Fireflies",
+              "breathe": "Breathe",
+              "breathing_exercise": "Breathing exercise",
+              "off": "None"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "time_between_drawings": {
+        "name": "Time between drawings"
+      }
+    },
+    "select": {
+      "drawing": {
+        "name": "Drawing"
+      }
+    },
+    "sensor": {
+      "activity": {
+        "name": "Activity",
+        "state": {
+          "idle": "Idle",
+          "waiting": "Waiting for next drawing",
+          "homing": "Finding home",
+          "moving": "Moving",
+          "erasing": "Erasing",
+          "drawing": "Drawing",
+          "paused": "Paused",
+          "stopping": "Stopping",
+          "fault": "Fault"
+        }
+      },
+      "current_drawing": {
+        "name": "Current drawing"
+      },
+      "progress": {
+        "name": "Progress"
+      },
+      "time_remaining": {
+        "name": "Time remaining"
+      }
+    },
+    "switch": {
+      "continuous_drawing": {
+        "name": "Continuous drawing"
+      },
+      "draw_at_power_up": {
+        "name": "Draw at power-up"
+      },
+      "erase_first": {
+        "name": "Erase before drawing"
+      }
+    }
+  },
+  "exceptions": {
+    "refused": {
+      "message": "The table refused: {reason}"
+    },
+    "cannot_connect": {
+      "message": "The table did not answer."
+    }
+  }
+}
