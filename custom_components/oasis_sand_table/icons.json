@@ -31,6 +31,9 @@
     "light": {
       "light": {
         "default": "mdi:led-strip-variant"
+      },
+      "effect_color": {
+        "default": "mdi:palette"
       }
     },
     "select": {
