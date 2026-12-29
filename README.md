@@ -30,12 +30,20 @@ If the table's address changes, discovery updates it. You can also change it wit
 | Continuous drawing | Draws one design after another. |
 | Time between drawings, Draw at power-up, Erase before drawing | Settings kept on the table. |
 | Light | On/off, color, brightness and the table's effects. |
+| Effect color 1 to 6 | The colors for the "My colors" effects. Turn one on to use it, and pick its color. |
 | Activity, Current drawing, Progress, Time remaining | Updated every 5 seconds. |
 | Problem, Home position known | Diagnostics; Problem has the reason as an attribute. |
 
 If the table is busy, **Draw selected** adds the drawing to the table's queue.
 With **Erase before drawing** on, the table smooths the sand first, which the
 firmware's author puts at about 17 minutes.
+
+### Rainbow and multi-color effects
+
+**Rainbow**, **My colors: blend**, **My colors: bands** and **My colors: fade**, and the
+**Effect color** entities, need firmware with a color palette (`led_pal` in `/status`,
+`mode=rainbow|flow|bands|fade` and `pal1` to `pal6` on `/led`). Plain v8.17 does not have
+one, and there they are not shown. After updating the firmware, reload the integration.
 
 ## Example
 

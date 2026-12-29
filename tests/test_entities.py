@@ -201,3 +201,61 @@ def test_translations_match() -> None:
     assert json.loads((base / "strings.json").read_text()) == json.loads(
         (base / "translations" / "en.json").read_text()
     )
+
+
+PALETTE = "ff2020,ffa000,-104080"
+
+
+@pytest.mark.parametrize("palette", [None, PALETTE])
+async def test_palette_effects_need_support(hass, table, entry, palette) -> None:
+    """Multi-color effects appear only when the firmware has a palette."""
+    if palette:
+        table.status["led_pal"] = palette
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    effects = hass.states.get(f"light.{P}_light").attributes["effect_list"]
+    assert ("rainbow" in effects) is bool(palette)
+    assert ("colors_blend" in effects) is bool(palette)
+    assert bool(hass.states.get(f"light.{P}_effect_color_1")) is bool(palette)
+    assert hass.states.get(f"light.{P}_effect_color_4") is None
+
+
+@pytest.mark.parametrize(
+    ("effect", "mode", "number"),
+    [
+        ("rainbow", "rainbow", 13),
+        ("colors_blend", "flow", 14),
+        ("colors_bands", "bands", 15),
+        ("colors_fade", "fade", 16),
+    ],
+)
+async def test_palette_effect(hass, table, entry, effect, mode, number) -> None:
+    """Choosing a multi-color effect sends its mode, and the mode reads back."""
+    table.status["led_pal"] = PALETTE
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await _call(hass, "light", "turn_on", "light", effect=effect)
+    assert table.commands == [("/led", {"mode": mode})]
+    table.status["led_mode"] = number
+    await _refresh(hass, entry)
+    assert hass.states.get(f"light.{P}_light").attributes["effect"] == effect
+
+
+async def test_effect_colors(hass, table, entry) -> None:
+    """Each color can be read, picked, dimmed and left out."""
+    table.status["led_pal"] = PALETTE
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    first = hass.states.get(f"light.{P}_effect_color_1")
+    assert first.state == "on"
+    assert first.attributes["rgb_color"] == (255, 32, 32)
+    assert hass.states.get(f"light.{P}_effect_color_3").state == "off"
+    await _call(hass, "light", "turn_on", "effect_color_3")
+    await _call(hass, "light", "turn_on", "effect_color_1", rgb_color=[0, 255, 0])
+    await _call(hass, "light", "turn_on", "effect_color_1", brightness=128)
+    await _call(hass, "light", "turn_off", "effect_color_2")
+    assert table.commands == [
+        ("/led", {"pal3": "on"}),
+        ("/led", {"pal1": "00ff00"}),
+        ("/led", {"pal1": "801010"}),
+        ("/led", {"pal2": "off"}),
+    ]

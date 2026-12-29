@@ -93,10 +93,17 @@
               "fireflies": "Fireflies",
               "breathe": "Breathe",
               "breathing_exercise": "Breathing exercise",
-              "off": "None"
+              "off": "None",
+              "rainbow": "Rainbow",
+              "colors_blend": "My colors: blend",
+              "colors_bands": "My colors: bands",
+              "colors_fade": "My colors: fade"
             }
           }
         }
+      },
+      "effect_color": {
+        "name": "Effect color {number}"
       }
     },
     "number": {
